@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>브레인액트 HX106 · 회사소개 페이지 관리 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#f5f6fa; --card:#fff; --ink:#1a2233; --sub:#5b6577; --line:#e3e6ee; --accent:#1f5cff; --accent-soft:#eaf0ff; --warn:#b45309; --warn-bg:#fff6e6; --warn-line:#f6d9a3; --ok:#0f7a4d; --ok-bg:#e9f8f0; --red:#e5322d; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:900px; margin:0 auto; padding:0 20px 80px; }
+.hero { background:linear-gradient(135deg,#1a2233 0%,#243b7a 100%); color:#fff; padding:56px 20px 48px; text-align:center; }
+.hero small { display:inline-block; background:rgba(255,255,255,.14); padding:4px 14px; border-radius:99px; font-size:13px; margin-bottom:16px; letter-spacing:.02em; }
+.hero h1 { font-size:clamp(24px,5vw,34px); font-weight:700; line-height:1.3; margin-bottom:12px; }
+.hero p { color:#c9d3ef; font-size:15px; max-width:560px; margin:0 auto; }
+.overview { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; margin:-28px 0 40px; box-shadow:0 8px 24px rgba(26,34,51,.08); position:relative; }
+.overview h2 { font-size:15px; color:var(--sub); font-weight:500; margin-bottom:14px; }
+.flow { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; list-style:none; }
+.flow a { display:block; text-decoration:none; color:var(--ink); background:var(--bg); border-radius:12px; padding:14px 12px; height:100%; transition:.15s; border:1px solid transparent; }
+.flow a:hover { background:var(--accent-soft); border-color:var(--accent); }
+.flow b { display:block; color:var(--accent); font-size:12px; margin-bottom:2px; }
+.flow span { font-size:14px; font-weight:500; line-height:1.4; display:block; }
+@media (max-width:700px){ .flow { grid-template-columns:1fr 1fr; } }
+.part { margin-top:56px; }
+.part-head { display:flex; align-items:center; gap:14px; margin-bottom:8px; }
+.part-no { flex:0 0 auto; background:var(--accent); color:#fff; font-weight:700; font-size:13px; padding:5px 12px; border-radius:8px; }
+.part-head h2 { font-size:clamp(20px,4vw,25px); font-weight:700; }
+.part-desc { color:var(--sub); font-size:15px; margin-bottom:22px; padding-left:2px; }
+.step { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; margin-bottom:18px; }
+.step-title { display:flex; gap:12px; align-items:flex-start; margin-bottom:14px; }
+.num { flex:0 0 auto; width:32px; height:32px; border-radius:50%; background:var(--ink); color:#fff; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+.step-title h3 { font-size:18px; font-weight:700; line-height:1.5; }
+.step p, .step li { font-size:15.5px; color:#2c3548; }
+.step ul { padding-left:0; list-style:none; margin-top:6px; }
+.step li { padding-left:18px; position:relative; margin-bottom:4px; }
+.step li::before { content:""; position:absolute; left:4px; top:.8em; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+.point { color:var(--accent); font-weight:700; }
+.red { color:var(--red); font-weight:700; }
+figure { margin-top:16px; text-align:center; }
+figure img { max-width:100%; height:auto; border:1px solid var(--line); border-radius:10px; cursor:zoom-in; background:#fff; display:block; margin-left:auto; margin-right:auto; }
+figure.narrow img { max-width:460px; width:100%; }
+figure.mid img { max-width:620px; width:100%; }
+figure.stack img + img { margin-top:6px; }
+figcaption { font-size:13px; color:var(--sub); margin-top:6px; }
+.note { border-radius:12px; padding:14px 16px; margin-top:16px; font-size:14.5px; display:flex; gap:10px; }
+.note::before { flex:0 0 auto; font-weight:700; }
+.note.tip { background:var(--accent-soft); color:#173a99; }
+.note.tip::before { content:"TIP"; }
+.note.warn { background:var(--warn-bg); border:1px solid var(--warn-line); color:var(--warn); }
+.note.warn::before { content:"주의"; }
+.note.ok { background:var(--ok-bg); color:var(--ok); }
+.note.ok::before { content:"확인"; }
+table { width:100%; border-collapse:collapse; margin-top:14px; font-size:14.5px; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
+th, td { padding:10px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+th { background:#f0f2f8; font-weight:500; color:var(--sub); font-size:13px; }
+tr:last-child td { border-bottom:0; }
+kbd { background:#eef0f5; border:1px solid #cfd4e0; border-bottom-width:2px; border-radius:5px; padding:1px 7px; font-size:13px; font-family:inherit; }
+code { background:#eef0f5; border-radius:5px; padding:1px 6px; font-size:13.5px; }
+.foot { margin-top:56px; text-align:center; color:var(--sub); font-size:14px; }
+#lb { position:fixed; inset:0; background:rgba(10,14,24,.88); display:none; align-items:center; justify-content:center; z-index:99; padding:20px; cursor:zoom-out; overflow:auto; }
+#lb.on { display:flex; }
+#lb img { max-width:100%; max-height:100%; border-radius:8px; background:#fff; }
+pre { background:#f0f2f8; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-top:10px; font-size:13.5px; line-height:1.8; overflow-x:auto; font-family:inherit; }
+.scroll { overflow-x:auto; }
+h4 { font-size:15px; margin-top:18px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <small>모아스튜디오 · 브레인액트 운영</small>
+  <h1>HX106 · 회사소개 페이지 관리 가이드</h1>
+  <p>제목은 디자인 편집창에서, 사진과 사진에 딸린 글은 배너매니저에서 수정합니다.</p>
+</header>
+
+<main class="wrap">
+
+<nav class="overview" aria-label="전체 순서">
+  <h2>전체 진행 순서</h2>
+  <ol class="flow">
+    <li><a href="#p1"><b>STEP 1</b><span>어디서 고치는지 확인하기</span></a></li>
+    <li><a href="#p2"><b>STEP 2</b><span>제목 수정 (디자인 편집창)</span></a></li>
+    <li><a href="#p3"><b>STEP 3</b><span>사진 · 글 수정 (배너매니저)</span></a></li>
+    <li><a href="#p4"><b>STEP 4</b><span>작성 규칙 · 문제 해결</span></a></li>
+  </ol>
+  <div class="note tip"><div>대상 화면 :
+    <a href="https://brainact.co.kr/HX106.html" target="_blank" rel="noopener">HX106</a> ·
+    <a href="https://brainact.co.kr/company.html" target="_blank" rel="noopener">회사소개</a><br>
+    PC와 모바일은 같은 내용을 함께 사용합니다(반응형).</div></div>
+</nav>
+
+<section class="part" id="p1">
+  <div class="part-head"><span class="part-no">STEP 1</span><h2>어디서 고치는지 확인하기</h2></div>
+  <p class="part-desc">고치려는 영역을 먼저 찾고, 오른쪽 칸의 위치에서 수정합니다.</p>
+
+  <div class="step">
+    <div class="step-title"><span class="num">1</span><h3>HX106 페이지</h3></div>
+    <div class="scroll"><table>
+      <thead><tr><th style="width:44%">영역</th><th>수정하는 곳</th></tr></thead>
+      <tbody>
+        <tr><td>각 구역의 큰 제목과 설명</td><td>디자인 편집창 <code>HX106.html</code></td></tr>
+        <tr><td>원료 사진 밑 글씨와 배지</td><td>디자인 편집창 <code>HX106.html</code></td></tr>
+        <tr><td>논문 7건 표</td><td>디자인 편집창 <code>HX106.html</code></td></tr>
+        <tr><td>원료 사진 + 원료 기본 정보 표</td><td>배너매니저 <code>brand-visual</code> · <b>원료</b></td></tr>
+        <tr><td>작업기억력 그래프 + 옆의 수치·결과·출처</td><td>배너매니저 <code>brand-visual</code> · <b>그래프1</b></td></tr>
+        <tr><td>주의력 그래프 + 옆의 강조 문구·출처</td><td>배너매니저 <code>brand-visual</code> · <b>그래프2</b></td></tr>
+        <tr><td>특허증 사진 + 특허명·등록일</td><td>배너매니저 <code>hx106-patent</code></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="step">
+    <div class="step-title"><span class="num">2</span><h3>회사소개 페이지</h3></div>
+    <div class="scroll"><table>
+      <thead><tr><th style="width:44%">영역</th><th>수정하는 곳</th></tr></thead>
+      <tbody>
+        <tr><td>상단 사옥 사진 + 옆의 제목·글</td><td>배너매니저 <code>brand-visual</code> · <b>대표</b></td></tr>
+        <tr><td>인증 로고 4개</td><td>배너매니저 <code>company-cert</code></td></tr>
+        <tr><td>원료 목록 위 제목과 안내 문구</td><td>디자인 편집창 <code>company.html</code></td></tr>
+        <tr><td>원료 카드 8개 (사진·이름·설명)</td><td>배너매니저 <code>company-thumb</code></td></tr>
+        <tr><td>팝업 맨 위의 원료 이름</td><td>배너매니저 <code>company-thumb</code>의 <b>[이름]</b></td></tr>
+        <tr><td>팝업 사진과 옆의 글</td><td>배너매니저 <code>company-popup</code></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="part" id="p2">
+  <div class="part-head"><span class="part-no">STEP 2</span><h2>제목 수정 (디자인 편집창)</h2></div>
+  <p class="part-desc">저장하면 <b>바로 쇼핑몰에 반영</b>되니, 글자만 바꿔 주세요.</p>
+
+  <div class="step">
+    <div class="step-title"><span class="num">3</span><h3>모아 에디터 닫기</h3></div>
+    <p>모아 에디터가 열려 있으면 오른쪽 위 <span class="point">[X]</span>를 눌러 디자인 편집창으로 이동합니다. (빨간 박스)</p>
+    <figure><img src="img/01_editor_close.webp" alt="모아 에디터 오른쪽 위 닫기 버튼"><figcaption>모아 에디터 닫기</figcaption></figure>
+  </div>
+
+  <div class="step">
+    <div class="step-title"><span class="num">4</span><h3>HX106.html 열기</h3></div>
+    <p>왼쪽에서 <span class="point">[전체화면보기]</span>를 누르고 아래쪽의 <span class="point">HX106.html</span>을 선택합니다.</p>
+    <figure><img src="img/02_hx106_html.webp" alt="디자인 편집창에서 HX106.html을 연 화면"><figcaption>HX106.html 편집 화면</figcaption></figure>
+  </div>
+
+  <div class="step">
+    <div class="step-title"><span class="num">5</span><h3>company.html 열기</h3></div>
+    <p>같은 방법으로 <span class="point">company.html</span>을 선택합니다.</p>
+    <figure><img src="img/03_company_html.webp" alt="디자인 편집창에서 company.html을 연 화면"><figcaption>company.html 편집 화면</figcaption></figure>
+  </div>
+
+  <div class="step">
+    <div class="step-title"><span class="num">6</span><h3>주석 표시를 보고 수정하기</h3></div>
+    <table>
+      <thead><tr><th style="width:44%">주석 표시</th><th>의미</th></tr></thead>
+      <tbody>
+        <tr><td><b>✏️ 여기서 수정하세요</b></td><td>바로 아래 줄의 글자를 고치고 <span class="point">[저장]</span>을 누릅니다.</td></tr>
+        <tr><td><b>⛔ 여기는 비워 두세요</b></td><td>배너매니저에서 관리하는 영역입니다. <span class="red">글을 적지 않습니다.</span></td></tr>
+      </tbody>
+    </table>
+    <h4>수정 예시</h4>
+    <pre>&lt;h2 class="bp-title"&gt;<b class="point">자연에서 찾은 소재, 과학으로 완성한 HX106</b>&lt;/h2&gt;</pre>
+    <ul>
+      <li><code>&lt;</code> <code>&gt;</code> 바깥의 <b>글자만</b> 바꿉니다.</li>
+      <li>줄을 바꿀 때는 <code>&lt;br&gt;</code>을 넣습니다. <code>&lt;br class="bp-br"&gt;</code>은 PC에서만 줄이 바뀝니다.</li>
+    </ul>
+    <div class="note warn"><div><code>class</code>, <code>data-bp-…</code>, <code>df-banner-…</code>가 적힌 부분은 바꾸거나 지우지 마세요. 사진과 글이 연결되지 않습니다.</div></div>
+  </div>
+</section>
+
+<section class="part" id="p3">
+  <div class="part-head"><span class="part-no">STEP 3</span><h2>사진 · 글 수정 (배너매니저)</h2></div>
+  <p class="part-desc">배너 하나에 <b>사진</b>과 <b>HTML 칸의 글</b>이 함께 들어 있습니다.</p>
+
+  <div class="step">
+    <div class="step-title"><span class="num">7</span><h3>그룹 열기</h3></div>
+    <p>배너매니저에서 <span class="point">[모아스튜디오 - 뉴트리오] 추가작업</span> 프로젝트를 열고, 고칠 그룹의 <span class="point">[수정]</span>을 누릅니다.</p>
+    <figure class="mid"><img src="img/04_banner_groups.png" alt="배너매니저 그룹 목록"><figcaption>배너 그룹 5개</figcaption></figure>
+    <div class="scroll"><table>
+      <thead><tr><th>배너 그룹</th><th>그룹 코드</th><th style="width:14%">개수</th><th>배너 제목 · 순서</th></tr></thead>
+      <tbody>
+        <tr><td>브랜드 본문 이미지</td><td><code>brand-visual</code></td><td>4</td><td>원료, 그래프1, 그래프2, 대표</td></tr>
+        <tr><td>HX106 특허증</td><td><code>hx106-patent</code></td><td>6</td><td>등록 순서가 화면 순서</td></tr>
+        <tr><td>회사소개 인증 로고</td><td><code>company-cert</code></td><td>4</td><td>벤처 → 이노비즈 → 산업통상자원부 → 보건복지부</td></tr>
+        <tr><td>회사소개 원료 썸네일</td><td><code>company-thumb</code></td><td>8</td><td>01_ ~ 08_ (카드 순서)</td></tr>
+        <tr><td>회사소개 원료 팝업</td><td><code>company-popup</code></td><td>8</td><td>01_ ~ 08_ (카드와 같은 번호)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="step">
+    <div class="step-title"><span class="num">8</span><h3>사진 바꾸기 · 글 고치기</h3></div>
+    <ul>
+      <li><b>사진</b> : 해당 배너의 이미지만 새 파일로 바꾸고 저장합니다. 적어 둔 글은 그대로 둡니다.</li>
+      <li><b>글</b> : 해당 배너의 HTML 칸에서 <code>[이름]</code> 뒤의 글자를 고치고 저장합니다.</li>
+      <li>저장한 뒤 쇼핑몰에서 <kbd>Ctrl</kbd> + <kbd>F5</kbd>로 새로고침해 확인합니다.</li>
+    </ul>
+    <div class="note warn"><div><b>배너 제목은 바꾸지 마세요.</b> 제목으로 사진과 글의 위치를 찾습니다.</div></div>
+  </div>
+</section>
+
+<section class="part" id="p4">
+  <div class="part-head"><span class="part-no">STEP 4</span><h2>작성 규칙 · 문제 해결</h2></div>
+  <p class="part-desc">HTML 칸에는 <b>한 줄에 하나씩 [이름] 내용</b>을 적습니다.</p>
+
+  <div class="step">
+    <div class="step-title"><span class="num">9</span><h3>공통 기호</h3></div>
+    <table>
+      <thead><tr><th style="width:30%">입력</th><th>화면 표시</th></tr></thead>
+      <tbody>
+        <tr><td><code>[ ]</code></td><td>글이 들어갈 자리 이름. <span class="red">여는 괄호와 닫는 괄호를 모두</span> 적습니다.</td></tr>
+        <tr><td><code>|</code></td><td>칸 나누기 (표, 수치, 특허)</td></tr>
+        <tr><td><code>//</code></td><td>줄바꿈</td></tr>
+        <tr><td><code>/pc/</code></td><td>PC에서만 줄바꿈</td></tr>
+        <tr><td><code>**글자**</code></td><td>굵게</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="step">
+    <div class="step-title"><span class="num">10</span><h3>그룹별 작성 예시</h3></div>
+
+    <h4>brand-visual · 원료 (표 : 줄을 늘리거나 줄일 수 있습니다)</h4>
+    <pre>[표제목] 원료 기본 정보 | 내용
+[표] 원료명 | 천마 등 복합추출물(HX106)
+[표] 개별인정번호 | 제2015-17호</pre>
+
+    <h4>brand-visual · 그래프1</h4>
+    <pre>[수치] 75명 | 성인 대상
+[수치] 8주 | 시험 기간
+[결과] HX106 섭취군에서 대조군 대비//유의적인 작업기억 평가 점수 향상을 확인했습니다.
+[안내] 원료 연구 결과이며 개인에 따라 차이가 있을 수 있습니다.
+[출처] 출처: Korean J Biol Psychiatry. 2015;22(2):63–77.</pre>
+
+    <h4>brand-visual · 그래프2</h4>
+    <pre>[강조] 증상척도 총점 26.8% 감소
+[강조설명] 총점 및 부주의력 척도: 유의적 개선
+[출처] 출처: Integr Med Res. 2021;10:100714.</pre>
+
+    <h4>brand-visual · 대표</h4>
+    <pre>[제목] 서울대학교에서 시작된 연구,//세계를 향한 바이오 기술로
+[글] 헬릭스미스는 1996년 **서울대학교 최초의 학내 벤처기업**으로 출발한 바이오 R&amp;D 전문기업입니다.
+[슬로건] 헬릭스미스, 과학의 가능성을 발견하고 더 건강한 내일을 만들어 갑니다.</pre>
+
+    <h4>hx106-patent (배너마다 한 줄)</h4>
+    <pre>[특허] 신경질환의 치료 및 기억력 감퇴 개선용 생약 조성물 | 한국 / 등록 (2016.03.03)</pre>
+
+    <h4>company-cert</h4>
+    <p>이미지만 등록합니다. HTML 칸은 비워 둡니다.</p>
+
+    <h4>company-thumb (원료 카드)</h4>
+    <pre>[이름] 천마 등 복합추출물(HX106)
+[설명] 기억력 개선 개별인정형 원료</pre>
+    <div class="note warn"><div>여기에는 <b>팝업용 글을 넣지 마세요.</b> 팝업용 글은 <code>company-popup</code>에 적습니다.</div></div>
+
+    <h4>company-popup (원료 팝업)</h4>
+    <pre>[핵심] 기억력 개선
+[부제] 천마·단삼·맥문동·용안육의 복합추출물
+[설명] 성인 대상 인체적용시험에서 작업기억 평가 점수 향상 및 관련 뇌영역 변화 확인
+[항목] 원료명 | 천마 등 복합추출물
+[항목] 연구 현황 | 비임상 및 인체적용시험 완료: 제2015-17호</pre>
+  </div>
+
+  <div class="step">
+    <div class="step-title"><span class="num">11</span><h3>글이나 사진이 보이지 않을 때</h3></div>
+    <ul>
+      <li><b>글 한 줄이 없음</b> : <code>[이름]</code>의 괄호가 빠졌거나 이름이 바뀌지 않았는지 확인합니다.</li>
+      <li><b>글 전체가 없음</b> : 해당 배너의 HTML 칸이 비어 있는지, 배너 제목이 위 표와 같은지 확인합니다. 글이 없는 자리는 화면에서 숨겨집니다.</li>
+      <li><b>사진이 없거나 순서가 다름</b> : 배너 제목의 번호와 등록 순서를 확인합니다. 그룹의 표시상태가 켜져 있는지도 확인합니다.</li>
+      <li><b>두 페이지의 배너 글이 모두 없음</b> : 배너를 불러오지 못한 상태일 수 있습니다. 모아스튜디오로 문의해 주세요.</li>
+    </ul>
+    <div class="note tip"><div>크게 고치기 전에는 기존 글을 메모장에 복사해 두세요. 문제가 생겨도 바로 되돌릴 수 있습니다.</div></div>
+  </div>
+</section>
+
+<p class="foot">본 가이드는 모아스튜디오에서 제공하는 운영 가이드입니다.</p>
+
+</main>
+
+<div id="lb"><img src="" alt="확대 이미지"></div>
+<script>
+(function () {
+  var box = document.getElementById('lb');
+  var big = box.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('click', function () { big.src = img.src; box.classList.add('on'); });
+  });
+  box.addEventListener('click', function () { box.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>
