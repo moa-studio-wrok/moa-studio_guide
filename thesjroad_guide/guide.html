@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홍주부 추가 기능 관리 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fa; --card:#fff; --ink:#1a2233; --sub:#5b6577; --line:#e3e6ee;
+  --accent:#1f5cff; --accent-soft:#eaf0ff; --warn:#b45309; --warn-bg:#fff6e6; --warn-line:#f6d9a3;
+  --ok:#0f7a4d; --ok-bg:#e9f8f0; --red:#e5322d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 80px}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#1a2233 0%,#243b7a 100%);color:#fff;padding:56px 20px 48px;text-align:center}
+.hero small{display:inline-block;background:rgba(255,255,255,.14);padding:4px 14px;border-radius:99px;font-size:13px;margin-bottom:16px;letter-spacing:.02em}
+.hero h1{font-size:clamp(24px,5vw,34px);font-weight:700;line-height:1.3;margin-bottom:12px}
+.hero p{color:#c9d3ef;font-size:15px;max-width:560px;margin:0 auto}
+
+/* Overview */
+.overview{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:-28px 0 40px;box-shadow:0 8px 24px rgba(26,34,51,.08);position:relative}
+.overview h2{font-size:15px;color:var(--sub);font-weight:500;margin-bottom:14px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none}
+.flow a{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border-radius:12px;padding:14px 12px;height:100%;transition:.15s;border:1px solid transparent}
+.flow a:hover{background:var(--accent-soft);border-color:var(--accent)}
+.flow b{display:block;color:var(--accent);font-size:12px;margin-bottom:2px}
+.flow span{font-size:14px;font-weight:500;line-height:1.4;display:block}
+@media(max-width:700px){.flow{grid-template-columns:1fr 1fr}}
+
+/* Part */
+.part{margin-top:56px}
+.part-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.part-no{flex:none;background:var(--accent);color:#fff;font-weight:700;font-size:13px;padding:5px 12px;border-radius:8px}
+.part-head h2{font-size:clamp(20px,4vw,25px);font-weight:700}
+.part-desc{color:var(--sub);font-size:15px;margin-bottom:22px;padding-left:2px}
+
+/* Step */
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+.step-title{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.step-title h3{font-size:18px;font-weight:700;line-height:1.5}
+.step p,.step li{font-size:15.5px;color:#2c3548}
+.step ul{padding-left:0;list-style:none;margin-top:6px}
+.step li{padding-left:18px;position:relative;margin-bottom:4px}
+.step li::before{content:"";position:absolute;left:4px;top:.8em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.point{color:var(--accent);font-weight:700}
+.red{color:var(--red);font-weight:700}
+code{background:#eef0f5;border:1px solid #dde1ea;border-radius:5px;padding:1px 6px;font-size:13.5px;font-family:Consolas,'Malgun Gothic',monospace}
+.path{display:inline-block;background:var(--accent-soft);color:var(--accent);padding:0 9px;border-radius:6px;font-weight:700;font-size:14.5px}
+
+/* Figures */
+figure{margin-top:16px;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;cursor:zoom-in;background:#fff}
+figure.mid img{max-width:620px;width:100%}
+figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+
+/* Callouts */
+.note{border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14.5px}
+.note::before{display:inline-block;margin-right:10px;font-weight:700}
+.note.tip{background:var(--accent-soft);color:#173a99}
+.note.tip::before{content:"TIP"}
+.note.warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn)}
+.note.warn::before{content:"주의"}
+.note.ok{background:var(--ok-bg);color:var(--ok)}
+.note.ok::before{content:"확인"}
+.note.big{font-size:15.5px;padding:18px 20px;margin-top:0;border-width:2px}
+
+/* Table */
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f0f2f8;font-weight:500;color:var(--sub);font-size:13px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.k{white-space:nowrap;font-weight:500}
+.yes{color:var(--ok);font-weight:700}
+.no{color:var(--red);font-weight:700}
+
+.foot{margin-top:56px;text-align:center;color:var(--sub);font-size:14px}
+.foot a{color:var(--accent);text-decoration:none;font-weight:500}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;background:rgba(10,14,24,.88);display:none;align-items:center;justify-content:center;z-index:99;padding:20px;cursor:zoom-out;overflow:auto}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <small>모아스튜디오 · 홍주부(산지로드) · 추가 기능 관리</small>
+  <h1>홍주부 추가 기능 관리 가이드</h1>
+  <p>이번에 추가한 기능과 영역을 어디서, 어떻게 켜고 끄고 관리하는지 안내드립니다. 메인 컬러는 #FFCD00입니다.</p>
+</header>
+
+<main class="wrap">
+
+  <nav class="overview" aria-label="전체 순서">
+    <h2>목차</h2>
+    <ol class="flow">
+      <li><a href="#p1"><b>PART 1</b><span>꼭 지켜주세요 (에디터 사용 시)</span></a></li>
+      <li><a href="#p2"><b>PART 2</b><span>켜고 끄는 곳 (설정 파일)</span></a></li>
+      <li><a href="#p3"><b>PART 3</b><span>에디터에서 관리하는 영역</span></a></li>
+      <li><a href="#p4"><b>PART 4</b><span>첫구매특가 영역 · 배경 이미지</span></a></li>
+      <li><a href="#p5"><b>PART 5</b><span>자동으로 적용되는 기능</span></a></li>
+      <li><a href="#p6"><b>PART 6</b><span>참고사항</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- ============ PART 1 ============ -->
+  <section class="part" id="p1">
+    <div class="part-head"><span class="part-no">PART 1</span><h2>꼭 지켜주세요 (에디터 사용 시)</h2></div>
+    <p class="part-desc">추가한 영역은 모아 에디터의 상품 리스트 섹션 위에 추가 코드로 모양을 입힌 것입니다.</p>
+
+    <div class="note warn big">에디터에서는 <b>제목·부제목 외 디자인 변경을 하지 말아주세요.</b> 배열, 카드 모양, 색상, 여백, 노출 개수 등을 바꾸면 추가 작업한 디자인이 <b>초기화되거나 깨질 수 있습니다.</b></div>
+
+    <div class="step" style="margin-top:18px">
+      <table style="margin-top:0">
+        <thead><tr><th>구분</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td class="k yes">가능</td><td>제목 · 부제목 수정, 위치 이동, 켜기/끄기(ON/OFF), 상품 진열 변경</td></tr>
+          <tr><td class="k no">변경 금지</td><td>위 항목 외 디자인 설정 (배열 · 카드 모양 · 색상 · 여백 · 개수 등)</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px">대상 영역: <b>타임특가 · 첫구매특가 영역 · 홍주부 선착순 특가</b></p>
+    </div>
+  </section>
+
+  <!-- ============ PART 2 ============ -->
+  <section class="part" id="p2">
+    <div class="part-head"><span class="part-no">PART 2</span><h2>켜고 끄는 곳 (설정 파일)</h2></div>
+    <p class="part-desc">추가 기능의 켜기/끄기와 설정값은 파일 한 곳에서 관리합니다.</p>
+
+    <div class="step">
+      <div class="step-title"><span class="num">1</span><h3>설정 파일: <code>moa/js/sjroad_config.js</code></h3></div>
+      <ul>
+        <li>각 기능의 <code>on: true</code>(켜짐) / <code>on: false</code>(꺼짐)을 바꾸고 저장·업로드하면, 쇼핑몰을 새로고침했을 때 바로 적용됩니다.</li>
+        <li>이 파일은 모아 에디터가 다시 쓰는 파일이 아니라서 <b>에디터에서 저장해도 덮어써지지 않습니다.</b></li>
+      </ul>
+      <table>
+        <thead><tr><th>기능</th><th>설정 이름</th><th>주요 설정값</th></tr></thead>
+        <tbody>
+          <tr><td class="k">로그인 화면 GIF</td><td><code>loginGif</code></td><td>켜기/끄기</td></tr>
+          <tr><td class="k">인기상품 메달</td><td><code>medal</code></td><td>메달 개수(<code>count</code>)</td></tr>
+          <tr><td class="k">타임특가</td><td><code>timedeal</code></td><td>종료 시각(<code>endHour</code>), 최대 개수(<code>max</code>)</td></tr>
+          <tr><td class="k">상품 상세 접기</td><td><code>detailFold</code></td><td>접힌 높이(<code>height</code>), 버튼 문구</td></tr>
+          <tr><td class="k">정렬 드롭다운</td><td><code>sort</code></td><td>기본 정렬(<code>defaultPopular</code>)</td></tr>
+          <tr><td class="k">무료배송 아이콘</td><td><code>shipIcon</code></td><td>높이(<code>height</code>)</td></tr>
+          <tr><td class="k">첫구매특가</td><td><code>firstBuy</code></td><td>진열 번호(<code>display</code>), 배경 이미지(<code>bg</code>)</td></tr>
+          <tr><td class="k">가로 스크롤 진행 바</td><td><code>scrollbar</code></td><td>색상(<code>color</code>, <code>track</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ PART 3 ============ -->
+  <section class="part" id="p3">
+    <div class="part-head"><span class="part-no">PART 3</span><h2>에디터에서 관리하는 영역</h2></div>
+    <p class="part-desc">아래 영역은 모아 에디터에서 제목·위치·상품을 직접 관리합니다.</p>
+
+    <div class="step">
+      <div class="step-title"><span class="num">1</span><h3>타임특가 <span class="point" style="font-size:14px">ON/OFF</span></h3></div>
+      <ul>
+        <li>모양: 모바일 <b>2열 × 3줄(PC 3열), 최대 6개</b>, 카드마다 <span class="point">“지금 N원 더 싸요!”</span> 문구와 남은 시간을 보여주는 <span class="point">타임게이지(#FFCD00)</span></li>
+        <li>관리 위치: <span class="path">모아 에디터 &gt; 메인 &gt; 상품 리스트 섹션</span></li>
+        <li>섹션 <b>제목에 “타임특가”</b>가 들어 있으면 위 모양이 자동으로 적용됩니다.</li>
+        <li>위치 · 제목 · 부제목 · 상품(진열 번호)은 에디터에서 변경합니다.</li>
+      </ul>
+      <div class="note tip">게이지는 카페24 혜택(프로모션)과 연동되지 않고, 매일 정해진 시각(기본: 자정)을 기준으로 줄어듭니다.</div>
+      <div class="note warn">같은 진열 번호를 다른 섹션에서도 쓰면 같은 상품이 반복해서 노출됩니다.</div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><span class="num">2</span><h3>홍주부 선착순 특가</h3></div>
+      <ul>
+        <li>타이틀 <b>“홍주부 선착순 특가🚨”</b>의 글자 크기를 키웠습니다. (모바일 32px / PC 38px) 뒤에 사이렌(🚨) 이모지가 붙습니다.</li>
+        <li>제목 문구는 <span class="path">모아 에디터</span>에서 직접 수정할 수 있습니다. 단, 제목에 <b>“선착순”</b>이 들어 있어야 선착순특가 모양이 적용됩니다.</li>
+        <li>상품 요약설명에 적은 내용으로 <b>“내일 ○○원 비싸져요”</b> 문구가 나오는 기존 관리 방법은 그대로입니다.</li>
+      </ul>
+      <div class="note ok">기존에는 코드로 만든 별도 영역이라 에디터에서 제목을 수정할 수 없었고 서브배너2와 한 덩어리로 묶여 보이는 문제가 있었습니다. 에디터 상품 리스트 섹션을 <b>추가 영역으로 대체</b>해서 이 문제를 해결했습니다. 이제 서브배너와 분리되어 위치 이동도 자유롭습니다.</div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><span class="num">3</span><h3>로그인 화면 GIF <span class="point" style="font-size:14px">ON/OFF</span></h3></div>
+      <ul>
+        <li>로그인 화면 <b>맨 위에 화면 폭 전체</b>로 GIF가 나오고, 아래쪽은 흰색으로 서서히 사라진 뒤 로그인 입력란이 이어집니다. (월간푸드 방식)</li>
+        <li>관리 위치: <span class="path">모아 에디터 &gt; 로그인 &gt; 로그인 배너</span> — 여기에 GIF 파일을 등록·교체하면 그대로 반영됩니다. 별도 파일 업로드는 필요 없습니다.</li>
+        <li>권장 크기: <b>750 × 1334px</b> (9:16 세로형). 화면 높이의 약 68%까지만 보입니다.</li>
+        <li>배너에 걸어 둔 링크가 있으면 이미지를 눌렀을 때 그 주소로 이동합니다.</li>
+        <li>끄려면 <code>loginGif</code>의 <code>on: false</code> — 에디터 배너가 원래 모양으로 보입니다.</li>
+      </ul>
+      <div class="note warn">로그인 화면이 카페24 통합 로그인(쇼핑패스포트)으로 연결되는 경우에는 이 구성이 적용되지 않을 수 있습니다.</div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><span class="num">4</span><h3>메인 최하단 “더보기” 문구</h3></div>
+      <ul>
+        <li>문구를 <b>“더보기”</b>로 변경했습니다.</li>
+        <li>이전에 다시 “할인상품 더보기”로 돌아갔던 원인은 모아 에디터의 기본 템플릿에 그 문구가 들어 있어 <b>에디터 저장 때마다 파일이 다시 만들어졌기 때문</b>입니다. 템플릿과 파일 둘 다 “더보기”로 수정해 두어 이후에도 되돌아가지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PART 4 ============ -->
+  <section class="part" id="p4">
+    <div class="part-head"><span class="part-no">PART 4</span><h2>첫구매특가 영역 · 배경 이미지</h2></div>
+    <p class="part-desc">메인 배너 바로 아래 첫구매특가 상품 영역입니다. 아이콘은 이 영역에만 붙고, 배경 이미지는 직접 올려서 바꿀 수 있습니다.</p>
+
+    <div class="step">
+      <div class="step-title"><span class="num">1</span><h3>첫구매특가 전용 아이콘</h3></div>
+      <ul>
+        <li><b>첫구매특가 구좌의 상품 썸네일에만</b> 빨간 원형 “첫구매 특가” 아이콘이 고정으로 노출되고, 다른 영역에는 나오지 않습니다.</li>
+        <li>구분 기준은 <b>메인상품진열 번호</b>(설정 <code>firstBuy.display</code>, 현재 <span class="point">7번</span>)입니다. 에디터에서 영역의 위치를 옮겨도 번호가 같으면 아이콘이 그대로 따라갑니다.</li>
+        <li>진열 번호는 상품 링크 주소의 <code>product_listmain_<b>N</b></code> 중 N입니다. 진열 번호가 바뀌면 <code>display</code> 값만 바꾸면 됩니다.</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><span class="num">2</span><h3>파일업로더에서 배경 이미지 올리기</h3></div>
+      <p>메인 배경과 이어지도록 이 영역 뒤에 배경 이미지를 넣을 수 있습니다. 카페24 관리자에서 직접 올립니다.</p>
+      <ul>
+        <li>카페24 관리자 <span class="path">파일업로더</span>를 엽니다.</li>
+        <li>왼쪽 폴더에서 <span class="path">web &gt; upload &gt; img</span> 폴더를 선택합니다.</li>
+        <li>배경 이미지를 <span class="red">firstbuy_bg.jpg</span> 이름으로 올립니다. (Drag &amp; Drop 영역에 끌어다 놓거나 <b>Add Files</b>)</li>
+      </ul>
+      <figure class="mid"><img src="images/1.png" alt="파일업로더 web &gt; upload &gt; img 폴더 화면"><figcaption>파일업로더 — 왼쪽에서 web &gt; upload &gt; img 폴더 선택 후 firstbuy_bg.jpg 업로드</figcaption></figure>
+      <div class="note warn">파일 이름은 반드시 <b>firstbuy_bg.jpg</b> 여야 합니다. 이름이 다르면 배경으로 나오지 않습니다.</div>
+    </div>
+
+    <div class="step">
+      <div class="step-title"><span class="num">3</span><h3>영역 모양과 여백</h3></div>
+      <ul>
+        <li>서버상 경로: <code>/web/upload/img/firstbuy_bg.jpg</code> (설정 <code>firstBuy.bg</code>). 다른 이름·경로를 쓰려면 이 값만 바꾸면 됩니다.</li>
+        <li>파일이 없으면 배경은 <b>흰색</b>으로 보입니다.</li>
+        <li>상품 카드는 항상 <b>흰색</b>이고 카드 높이는 동일합니다.</li>
+        <li>영역의 위·아래 안쪽 여백은 다른 섹션 사이 간격과 같습니다. (모바일 60px / PC 120px) 영역 바깥 간격은 <b>에디터에서 조정</b>합니다.</li>
+      </ul>
+      <div class="note ok">배경 이미지는 이 영역 전체(안쪽 여백 포함) 뒤에 깔립니다. 메인 배너와 자연스럽게 이어지려면 배너 아래쪽 색과 어울리는 이미지를 권장합니다.</div>
+    </div>
+  </section>
+
+  <!-- ============ PART 5 ============ -->
+  <section class="part" id="p5">
+    <div class="part-head"><span class="part-no">PART 5</span><h2>자동으로 적용되는 기능</h2></div>
+    <p class="part-desc">별도 작업 없이 쇼핑몰에 자동으로 적용되는 기능입니다. 켜기/끄기는 PART 2의 설정 파일에서 합니다.</p>
+
+    <div class="step">
+      <table style="margin-top:0">
+        <thead><tr><th>기능</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td class="k">인기상품 메달</td><td>메인의 인기상품(베스트 탭) 각 탭에서 <b>1~3위 썸네일에 금·은·동 메달</b>이 표시됩니다.</td></tr>
+          <tr><td class="k">상품 상세 접기</td><td>상세 설명이 처음에는 접힌 상태로 보이고 <b>“자세히 보기”</b> 버튼을 누르면 펼쳐집니다. 접힌 높이 기본 800px, 설명이 짧으면 버튼 없이 그대로 보입니다.</td></tr>
+          <tr><td class="k">정렬 드롭다운</td><td><b>인기상품(추천순) · 후기 많은 순 · 높은 가격순 · 낮은 가격순 · 최신순</b> 5가지. 정렬 값 없이 상품 목록에 들어오면 인기상품 기준으로 한 번 이동합니다.</td></tr>
+          <tr><td class="k">무료배송 아이콘</td><td>상품 상세의 무료배송 아이콘 높이를 <b>23px</b>로 키워 목록 카드의 아이콘과 같은 크기로 맞췄습니다.</td></tr>
+          <tr><td class="k">가로 스크롤 진행 바</td><td>가로로 넘기는 상품 목록 아래에 <b>진행 바</b>(트랙 #EEE, 바 #FFCD00)가 표시되고, 마지막 상품까지 넘기면 바가 끝까지 찹니다.</td></tr>
+        </tbody>
+      </table>
+      <div class="note tip">“후기 많은 순”은 카페24 기본 후기(게시판) 개수 기준입니다. 외부 리뷰 위젯의 후기는 반영되지 않을 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ============ PART 6 ============ -->
+  <section class="part" id="p6">
+    <div class="part-head"><span class="part-no">PART 6</span><h2>참고사항</h2></div>
+
+    <div class="step">
+      <ul>
+        <li>서브배너2 영역 분리는 안내드린 대로 요청하신 형태로는 진행되지 않았습니다.</li>
+        <li>선착순특가 영역의 배경색 기능(<code>firstcomeBg</code>)은 요청 범위 밖이라 <b>꺼짐</b> 상태입니다. 필요하면 <code>on: true</code>로 켤 수 있습니다.</li>
+        <li>모바일 메인배너의 세로 높이는 등록하신 배너 이미지의 세로 크기에 따라 정해집니다. 높이를 줄이려면 이미지 세로 크기를 줄여 다시 등록해 주세요.</li>
+        <li>에디터 화면에서 이상 동작이 보이면 알려주세요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="foot">문의가 필요하시면 <a href="https://moa-studio.com" target="_blank" rel="noopener">모아스튜디오</a>로 연락해주세요.</div>
+</main>
+
+<div id="lb"><img alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),im=lb.querySelector('img');
+  document.querySelectorAll('figure img').forEach(function(i){
+    i.addEventListener('click',function(){im.src=i.src;lb.classList.add('on')});
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+})();
+</script>
+</body>
+</html>
