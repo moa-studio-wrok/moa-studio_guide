@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>플레이캡슐토이 운영 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#f5f6fa; --card:#fff; --ink:#1a2233; --sub:#5b6577; --line:#e3e6ee; --accent:#455c56; --accent-soft:#e8efed; --warn:#b45309; --warn-bg:#fff6e6; --warn-line:#f6d9a3; --ok:#0f7a4d; --red:#e5322d; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:900px; margin:0 auto; padding:0 20px 80px; }
+.hero { background:linear-gradient(135deg,#1a2233 0%,#2f423d 100%); color:#fff; padding:56px 20px 48px; text-align:center; }
+.hero small { display:inline-block; background:rgba(255,255,255,.14); padding:4px 14px; border-radius:99px; font-size:13px; margin-bottom:16px; letter-spacing:.02em; }
+.hero h1 { font-size:clamp(24px,5vw,34px); font-weight:700; line-height:1.3; margin-bottom:12px; }
+.hero p { color:#d3dfdb; font-size:15px; max-width:580px; margin:0 auto; }
+.overview { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; margin:-28px 0 40px; box-shadow:0 8px 24px rgba(26,34,51,.08); position:relative; }
+.overview h2 { font-size:15px; color:var(--sub); font-weight:500; margin-bottom:14px; }
+.flow { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; list-style:none; }
+.flow a { display:block; text-decoration:none; color:var(--ink); background:var(--bg); border-radius:12px; padding:14px 12px; height:100%; transition:.15s; border:1px solid transparent; }
+.flow a:hover { background:var(--accent-soft); border-color:var(--accent); }
+.flow b { display:block; color:var(--accent); font-size:12px; margin-bottom:2px; }
+.flow span { font-size:14px; font-weight:500; line-height:1.4; display:block; }
+@media (max-width:700px){ .flow { grid-template-columns:1fr 1fr; } }
+.part { margin-top:56px; }
+.part-head { display:flex; align-items:center; gap:14px; margin-bottom:8px; }
+.part-no { flex:0 0 auto; background:var(--accent); color:#fff; font-weight:700; font-size:13px; padding:5px 12px; border-radius:8px; }
+.part-head h2 { font-size:clamp(20px,4vw,25px); font-weight:700; }
+.part-desc { color:var(--sub); font-size:15px; margin-bottom:22px; padding-left:2px; }
+.step { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; margin-bottom:18px; }
+.step h3 { font-size:17px; font-weight:700; margin-bottom:10px; line-height:1.5; }
+.step p, .step li { font-size:15.5px; color:#2c3548; }
+.step ul, .step ol { padding-left:20px; margin-top:6px; }
+.step li { margin-bottom:4px; }
+.point { color:var(--accent); font-weight:700; }
+.red { color:var(--red); font-weight:700; }
+figure { margin:16px 0 4px; }
+figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:10px; display:block; }
+figcaption { font-size:13px; color:var(--sub); margin-top:6px; }
+.note { background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:12px; padding:14px 16px; margin-top:14px; font-size:15px; color:#5c3a0b; }
+.note b { color:var(--warn); }
+.tip { background:var(--accent-soft); border:1px solid #c9d9d4; border-radius:12px; padding:14px 16px; margin-top:14px; font-size:15px; color:#233630; }
+.tip b { color:var(--accent); }
+table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14.5px; }
+th, td { border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+th { background:var(--bg); font-weight:700; }
+td.ok { color:var(--ok); font-weight:700; }
+code { background:#eef0f5; padding:1px 6px; border-radius:5px; font-size:14px; word-break:keep-all; }
+.menu { font-weight:700; color:var(--ink); }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.pair figure img { max-width:375px; margin:0 auto; }
+@media (max-width:640px){ .pair { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <small>카페24 관리자</small>
+  <h1>플레이캡슐토이 운영 가이드</h1>
+  <p>상품상세 배너, 메인 화면, 사업자 회원가입과 사업자등록증 확인 방법입니다.</p>
+</div>
+
+<div class="wrap">
+<nav class="overview">
+  <h2>목차</h2>
+  <ol class="flow"><li><a href="#p1"><b>STEP 1</b><span>상품상세 안내 배너</span></a></li><li><a href="#p2"><b>STEP 2</b><span>메인 화면 상품과 설치사례</span></a></li><li><a href="#p3"><b>STEP 3</b><span>사업자 회원가입</span></a></li><li><a href="#p4"><b>STEP 4</b><span>사업자등록증 확인</span></a></li><li><a href="#p5"><b>STEP 5</b><span>회원 등급과 로그인</span></a></li></ol>
+</nav>
+<div class="step" id="caution">
+<h3><span class="red">반드시 지켜 주세요 · 추가작업한 섹션은 에디터에서 타이틀 스타일만 변경 가능</span></h3>
+<div class="note"><b>추가작업한 디자인이 초기화될 수 있습니다.</b><br>· 대상: <b>핫딜 상품 리스트</b>(할인특가), <b>신제품 상품 리스트</b>(가챠머신), <b>유튜브 동영상 배너</b>, <b>설치사례</b>, 상품상세 배너, 사업자 회원가입, 마이페이지<br>· 에디터에서 위 영역은 <b>타이틀 스타일만 변경할 수 있습니다.</b> 그 밖의 디자인(레이아웃·스타일) 설정은 <span class="red">절대 바꾸지 마세요.</span><br>· 수정이 필요하면 작업 담당자에게 요청해 주세요.</div>
+<figure><img src="img/editor_sections.png" alt="모아 에디터 &gt; 메인의 섹션 목록"><figcaption>모아 에디터 &gt; 메인의 섹션 목록 (빨간 박스: 타이틀 스타일만 변경 가능한 섹션)</figcaption></figure>
+</div>
+<section class="part" id="p1">
+<div class="part-head"><span class="part-no">1</span><h2>상품상세 안내 배너</h2></div>
+<p class="part-desc">배너매니저에서 등록한 배너가 상품상세페이지에 보입니다.</p>
+<div class="step">
+<h3>배너 그룹 열기</h3>
+<ol><li>배너매니저에서 <b>[상품상세페이지] 안내 배너 - PC&amp;모바일</b> 그룹의 <b>수정</b>을 누릅니다.</li><li>배너 전체를 잠시 내리려면 오른쪽 <b>표시상태</b> 스위치를 끕니다.</li></ol><figure><img src="img/admin_banner_list.png" alt="배너 그룹 목록"><figcaption>배너 그룹 목록</figcaption></figure>
+</div>
+<div class="step">
+<h3>배너 추가·변경</h3>
+<ol><li><b>이미지 추가</b>로 새 배너를 올리거나, 기존 배너의 <b>변경</b>을 눌러 이미지를 바꿉니다.</li><li>클릭했을 때 이동할 주소는 <b>링크 URL</b>에 입력합니다. 비워 두면 이동하지 않는 안내 이미지가 됩니다.</li><li>정해진 기간만 보이려면 <b>표시 기간</b>에서 <b>기간 설정</b>을 선택합니다.</li><li><span class="red">저장</span>을 누릅니다.</li></ol><figure><img src="img/admin_banner_edit.png" alt="그룹 코드 detail-guide 의 배너 편집 화면"><figcaption>그룹 코드 detail-guide 의 배너 편집 화면</figcaption></figure><div class="note"><b>꼭 확인해 주세요</b><br>· 그룹 코드 <code>detail-guide</code>는 바꾸지 마세요. 바꾸면 쇼핑몰에 배너가 나오지 않습니다.<br>· 권장 가로 크기는 <b>890px</b>이며 높이는 자유입니다.</div>
+</div>
+<div class="step">
+<h3>쇼핑몰에서 확인</h3>
+<ul><li>PC는 상품 이미지 아래에 <b>한 줄에 2개씩</b> 보입니다.</li><li>모바일은 상단 <b>구매하기 버튼 아래</b>에 한 줄에 1개씩 보입니다.</li></ul><figure><img src="img/detail_banner.png" alt="PC 상품상세페이지"><figcaption>PC 상품상세페이지</figcaption></figure>
+</div>
+</section>
+<section class="part" id="p2">
+<div class="part-head"><span class="part-no">2</span><h2>메인 화면 상품과 설치사례</h2></div>
+<p class="part-desc">메인 화면의 상품 영역은 상품 진열 설정을 그대로 따릅니다.</p>
+<div class="step">
+<h3>할인특가 · 가챠머신 · 신상품</h3>
+<ol><li>관리자의 <b>상품 진열(메인 진열)</b>에서 각 영역에 보일 상품을 넣고 순서를 정합니다.</li><li>가격, 리뷰 등 표시할 항목은 <b>상품정보 표시설정</b>에서 켜고 끕니다.</li><li>PC에서는 한 화면에 4개씩 보이고, 화살표로 넘깁니다.</li></ol><table><tr><th>화면 제목</th><th>진열 영역 번호</th></tr><tr><td>신상품</td><td>1</td></tr><tr><td>가챠머신</td><td>2</td></tr><tr><td>할인특가</td><td>11</td></tr></table><figure><img src="img/main_timesale.png" alt="할인특가 영역"><figcaption>할인특가 영역</figcaption></figure><figure><img src="img/main_new.png" alt="상품 진열 영역"><figcaption>상품 진열 영역</figcaption></figure><div class="tip"><b>알아두기</b><br>상품에 <b>타임세일이 종료되었습니다.</b> 표시가 보이면 해당 타임세일의 기간이 끝난 것입니다. 기간을 다시 설정하거나 진열 상품을 바꿔 주세요.</div>
+</div>
+<div class="step">
+<h3>설치사례 사진 추가·수정·삭제</h3>
+<ol><li><b>설치사례</b> 게시판(갤러리, 게시판 ID 8)에서 사진이 있는 글을 <b>등록·수정·삭제</b>합니다.</li><li>메인 화면에는 게시판 목록 앞쪽 글부터 <b>최대 12장</b>이 자동으로 보입니다. 따로 저장할 것은 없습니다.</li><li>사진을 누르면 해당 게시글로 이동합니다. 사진이 하나도 없으면 설치사례 영역은 숨겨집니다.</li></ol>
+<figure><img src="img/main_install.png" alt="메인 설치사례 영역"><figcaption>메인 설치사례 영역</figcaption></figure>
+</div>
+<div class="step">
+<h3>설치사례 제목·문구·사진 수 수정</h3>
+<p>설치사례는 모아 에디터가 아니라 <b>스마트디자인 편집창</b>에서 수정합니다.</p>
+<ol><li><b>쇼핑몰 메인(index.html)</b>을 열고 <code>설치사례</code> 주석 아래 <code>install_case.html</code> 줄의 <b>[파일열기]</b>를 누릅니다.</li><li><code>타이틀</code> 주석 아래의 <b>설치사례</b> 글자, <code>서브 타이틀</code> 아래의 설명 문구를 원하는 내용으로 바꿉니다.</li><li>보이는 사진 수를 바꾸려면 첫 줄 <code>data-count="12"</code>의 숫자만 바꿉니다. 게시판 목록 한 페이지에 보이는 글 수까지만 나옵니다.</li><li><span class="red">저장</span>을 누른 뒤 쇼핑몰에서 확인합니다.</li></ol>
+<figure><img src="img/edit_index_install.png" alt="index.html 에서 설치사례 파일 열기"><figcaption>index.html 에서 설치사례 파일 열기</figcaption></figure><figure><img src="img/edit_install_case.png" alt="install_case.html 의 제목과 설명 문구"><figcaption>install_case.html 의 제목과 설명 문구</figcaption></figure>
+<div class="note"><b>주의</b><br>· 글자와 숫자만 바꾸세요. <code>class</code>, <code>id</code>, <code>data-board</code> 등 나머지 코드를 바꾸면 사진이 나오지 않거나 모양이 깨집니다.</div>
+</div>
+</section>
+<section class="part" id="p3">
+<div class="part-head"><span class="part-no">3</span><h2>사업자 회원가입</h2></div>
+<p class="part-desc">사업자등록증은 새 창(팝업)에서 게시판으로 받습니다.</p>
+<div class="step">
+<h3>업태 · 종목 입력칸 추가</h3>
+<ol><li>관리자의 <b>회원가입 항목 설정 &gt; 추가항목</b>에서 <b>업태</b>, <b>종목</b> 두 항목을 만듭니다.</li><li>항목 이름은 <b>업태</b>, <b>종목</b>으로 똑같이 입력합니다. 등록하면 가입 화면의 사업자번호 아래에 자동으로 놓입니다.</li></ol>
+</div>
+<div class="step">
+<h3>팝업으로 만든 이유와 게시판 구조</h3>
+<ul><li>카페24 회원가입 화면에는 <b>파일을 첨부하는 기능이 없습니다.</b></li><li>그래서 파일 첨부가 가능한 <b>게시판</b>(사업자등록증, ID 3001)에 등록증을 받습니다.</li><li>게시판 글쓰기 화면으로 이동하면 <b>작성하던 가입 내용이 사라지므로</b>, 새 창(팝업)으로 열어 가입 화면을 그대로 유지합니다.</li></ul>
+<table><tr><th>구분</th><th>내용</th></tr><tr><td>저장 위치</td><td>등록증 파일은 회원정보가 아니라 <b>3001 게시판 글</b>에 저장됩니다.</td></tr><tr><td>글 제목</td><td><code>[사업자등록증] 상호명 / 사업자번호</code> 로 자동 입력됩니다.</td></tr><tr><td>회원과 연결</td><td>자동으로 연결되지 않습니다. 제목의 <b>상호명·사업자번호</b>로 가입 회원을 찾아 대조합니다.</td></tr><tr><td>게시판 권한</td><td>가입 전 고객이 올리므로 <b>쓰기 비회원</b>, 등록증 보호를 위해 <b>읽기 관리자</b>로 둡니다.</td></tr></table>
+<div class="note"><b>참고</b><br>· 등록증만 올리고 가입을 끝내지 않으면, 게시판에는 글이 남고 회원은 없을 수 있습니다.</div>
+</div>
+<div class="step">
+<h3>가입 화면과 첨부 새 창 확인</h3>
+<ol><li>가입 화면의 <b>파일 첨부하기</b>를 누르면 새 창이 열립니다.</li><li>새 창에서 작성자 등을 입력하고 <b>첨부파일1</b>에 등록증을 선택합니다.</li><li><b>동의함</b>을 선택합니다.</li><li><b>등록</b>을 누르면 창이 닫히고 가입을 이어서 진행합니다.</li></ol>
+<figure><img src="img/join_form.png" alt="가입 화면의 사업자 정보와 파일 첨부 버튼" style="max-width:420px;margin:0 auto"><figcaption>가입 화면의 사업자 정보와 파일 첨부 버튼</figcaption></figure>
+<figure><img src="img/join_popup.png" alt="파일 첨부하기를 누르면 열리는 새 창" style="max-width:420px;margin:0 auto"><figcaption>파일 첨부하기를 누르면 열리는 새 창</figcaption></figure>
+</div>
+</section>
+<section class="part" id="p4">
+<div class="part-head"><span class="part-no">4</span><h2>사업자등록증 확인</h2></div>
+<p class="part-desc">첨부된 파일은 <b>사업자등록증</b> 게시판(게시판 ID 3001)에 쌓입니다.</p>
+<div class="step">
+<h3>게시판 관리에서 열기</h3>
+<ol><li>관리자의 <b>게시판 &gt; 게시판 관리</b>로 이동합니다.</li><li><b>사업자등록증</b> 게시판의 <b>글보기</b>를 누릅니다.</li></ol><figure><img src="img/admin_board_manage.png" alt="게시판 목록의 사업자등록증 게시판"><figcaption>게시판 목록의 사업자등록증 게시판</figcaption></figure><div class="tip"><b>알아두기</b><br>지금은 <b>글보기</b>를 누르면 현재 대표디자인의 화면으로 열립니다. 이번 디자인을 대표디자인으로 설정한 뒤에는 아래 화면으로 열립니다.</div>
+</div>
+<div class="step">
+<h3>신청 글 확인</h3>
+<ol><li>제목은 <code>[사업자등록증] 상호명 / 사업자번호</code> 형식입니다.</li><li>글을 열고 오른쪽 위의 <b>첨부파일 이름</b>을 눌러 등록증을 확인합니다.</li><li>제목의 상호명·번호와 첨부한 등록증, 회원 정보가 일치하는지 확인합니다.</li></ol><figure><img src="img/admin_board_list.png" alt="게시판 글 목록"><figcaption>게시판 글 목록</figcaption></figure><figure><img src="img/admin_board_post.png" alt="글 상세와 첨부파일"><figcaption>글 상세와 첨부파일</figcaption></figure><div class="note"><b>꼭 확인해 주세요</b><br>· 게시판 권한은 <b>쓰기 비회원 / 읽기 관리자</b>로 유지해 주세요. 가입 전 고객이 올리고 관리자만 열어 봐야 합니다.</div>
+</div>
+</section>
+<section class="part" id="p5">
+<div class="part-head"><span class="part-no">5</span><h2>회원 등급과 로그인</h2></div>
+<p class="part-desc">등급 아이콘과 로그인 관련 안내입니다.</p>
+<div class="step">
+<h3>등급 아이콘</h3>
+<ol><li>관리자의 <b>설정 &gt; 고객 설정 &gt; 회원등급 관리</b>로 이동합니다.</li><li>회원등급 목록에서 아이콘을 넣을 <b>등급 이름</b>을 누릅니다.</li><li><b>등급 아이콘</b>의 <b>파일 선택</b>으로 이미지를 올립니다. (gif, png, jpg)</li><li><b>수정</b>을 눌러 저장합니다.</li></ol>
+<figure><img src="img/admin_grade_list.png" alt="회원등급 관리 목록"><figcaption>회원등급 관리 목록</figcaption></figure>
+<figure><img src="img/admin_grade_edit.png" alt="회원등급 수정 화면"><figcaption>회원등급 수정 화면</figcaption></figure>
+<div class="note"><b>꼭 확인해 주세요</b><br>· 마이페이지에는 <b>등급 아이콘</b>이 표시됩니다. 위의 <b>등급 이미지</b>는 이 디자인의 마이페이지에 나오지 않습니다.</div>
+<ul><li>아이콘이 없는 등급은 기본 사람 모양 아이콘이 나옵니다.</li><li>등급별 가격은 카페24 기본 기능 설정을 따릅니다.</li></ul>
+<figure><img src="img/mypage_grade.png" alt="마이페이지 상단의 회원 등급"><figcaption>마이페이지 상단. 빨간 박스 자리에 등급 아이콘이 표시됩니다. (캡처는 아이콘이 없는 일반회원)</figcaption></figure>
+</div>
+<div class="step">
+<h3>로그인 화면</h3>
+<ul><li>로그인 화면의 <b>카카오 로그인은 미노출</b> 처리했습니다.</li></ul>
+</div>
+</section>
+</div>
+</body>
+</html>
