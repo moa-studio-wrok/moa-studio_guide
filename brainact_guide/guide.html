@@ -101,14 +101,20 @@ h4 { font-size:15px; margin-top:18px; }
       <thead><tr><th style="width:44%">영역</th><th>수정하는 곳</th></tr></thead>
       <tbody>
         <tr><td>각 구역의 큰 제목과 설명</td><td>디자인 편집창 <code>HX106.html</code></td></tr>
-        <tr><td>원료 사진 밑 글씨와 배지</td><td>디자인 편집창 <code>HX106.html</code></td></tr>
+        <tr><td>증명서 구역의 큰 제목과 설명 (맨 위)</td><td>디자인 편집창 <code>HX106.html</code></td></tr>
+        <tr><td>증명서 사진 3장 + 사진 밑 두 줄 글</td><td>배너매니저 <code>hx106-cert</code></td></tr>
+        <tr><td>NDI 구역(맨 아래)의 큰 제목</td><td>디자인 편집창 <code>HX106.html</code></td></tr>
+        <tr><td>NDI 서류 사진 + 옆의 글</td><td>배너매니저 <code>hx106-ndi</code></td></tr>
+        <tr><td>원료 사진 밑 글씨와 배지 <span class="red">(현재 숨김)</span></td><td>디자인 편집창 <code>HX106.html</code></td></tr>
         <tr><td>논문 7건 표</td><td>디자인 편집창 <code>HX106.html</code></td></tr>
-        <tr><td>원료 사진 + 원료 기본 정보 표</td><td>배너매니저 <code>brand-visual</code> · <b>원료</b></td></tr>
-        <tr><td>작업기억력 그래프 + 옆의 수치·결과·출처</td><td>배너매니저 <code>brand-visual</code> · <b>그래프1</b></td></tr>
-        <tr><td>주의력 그래프 + 옆의 강조 문구·출처</td><td>배너매니저 <code>brand-visual</code> · <b>그래프2</b></td></tr>
+        <tr><td>원료 사진 + 원료 기본 정보 표 <span class="red">(현재 숨김)</span></td><td>배너매니저 <code>brand-visual</code> · <b>원료</b></td></tr>
+        <tr><td>작업기억력 그래프 + 위의 수치·결과·출처 (오른쪽 칸)</td><td>배너매니저 <code>brand-visual</code> · <b>그래프1</b></td></tr>
+        <tr><td>주의력 그래프 + 위의 강조 문구·출처 (왼쪽 칸)</td><td>배너매니저 <code>brand-visual</code> · <b>그래프2</b></td></tr>
         <tr><td>특허증 사진 + 특허명·등록일</td><td>배너매니저 <code>hx106-patent</code></td></tr>
       </tbody>
     </table></div>
+    <div class="note tip"><div><b>화면 순서</b> : 증명서 → 주의력 | 작업기억(PC 2칸, 모바일은 위에서 아래로) → 논문 → 특허 → NDI.<br>
+    <b>숨김 구역</b> : 원료 소개(사진과 표)는 지금 화면에서 숨겨 두었습니다. 다시 보이게 하려면 모아스튜디오에 요청해 주세요.</div></div>
   </div>
 
   <div class="step">
@@ -175,12 +181,14 @@ h4 { font-size:15px; margin-top:18px; }
   <div class="step">
     <div class="step-title"><span class="num">7</span><h3>그룹 열기</h3></div>
     <p>배너매니저에서 <span class="point">[모아스튜디오 - 뉴트리오] 추가작업</span> 프로젝트를 열고, 고칠 그룹의 <span class="point">[수정]</span>을 누릅니다.</p>
-    <figure class="mid"><img src="img/04_banner_groups.png" alt="배너매니저 그룹 목록"><figcaption>배너 그룹 5개</figcaption></figure>
+    <figure class="mid"><img src="img/04_banner_groups.png" alt="배너매니저 그룹 목록"><figcaption>배너 그룹 목록 (현재 hx106-cert, hx106-ndi가 추가되어 총 7개)</figcaption></figure>
     <div class="scroll"><table>
       <thead><tr><th>배너 그룹</th><th>그룹 코드</th><th style="width:14%">개수</th><th>배너 제목 · 순서</th></tr></thead>
       <tbody>
         <tr><td>브랜드 본문 이미지</td><td><code>brand-visual</code></td><td>4</td><td>원료, 그래프1, 그래프2, 대표</td></tr>
         <tr><td>HX106 특허증</td><td><code>hx106-patent</code></td><td>6</td><td>등록 순서가 화면 순서</td></tr>
+        <tr><td>HX106 증명서</td><td><code>hx106-cert</code></td><td>3</td><td>01_서울대학위증 → 02_한의사면허증명서 → 03_HX106개별인정서</td></tr>
+        <tr><td>HX106 NDI 서류</td><td><code>hx106-ndi</code></td><td>1</td><td>NDI서류</td></tr>
         <tr><td>회사소개 인증 로고</td><td><code>company-cert</code></td><td>4</td><td>벤처 → 이노비즈 → 산업통상자원부 → 보건복지부</td></tr>
         <tr><td>회사소개 원료 썸네일</td><td><code>company-thumb</code></td><td>8</td><td>01_ ~ 08_ (카드 순서)</td></tr>
         <tr><td>회사소개 원료 팝업</td><td><code>company-popup</code></td><td>8</td><td>01_ ~ 08_ (카드와 같은 번호)</td></tr>
@@ -244,6 +252,17 @@ h4 { font-size:15px; margin-top:18px; }
 
     <h4>hx106-patent (배너마다 한 줄)</h4>
     <pre>[특허] 신경질환의 치료 및 기억력 감퇴 개선용 생약 조성물 | 한국 / 등록 (2016.03.03)</pre>
+
+    <h4>hx106-cert (배너마다 한 줄 : 위줄 | 아랫줄)</h4>
+    <pre>[캡션] 원료발명자 | 서울대학교 박사 학위증
+[캡션] 원료발명자 | 한의사면허증
+[캡션] HX106 | 기능성원료인정서</pre>
+    <p>위 세 줄을 01, 02, 03 배너의 HTML 칸에 각각 하나씩 적습니다.</p>
+
+    <h4>hx106-ndi (배너 1개)</h4>
+    <pre>[본문] HX106은 미국 식품의약국 신규 식이원료인/pc/NDI*에 등재된 원료로/pc/안전성 관련 자료가 제출된 원료입니다.
+[주석] *NDI: New Dietary Ingredient
+[주석] FDA가 신규 건강기능식품 원료에 대한 안전성을 평가하여/pc/미국 내 사용을 허가하는 제도</pre>
 
     <h4>company-cert</h4>
     <p>이미지만 등록합니다. HTML 칸은 비워 둡니다.</p>
