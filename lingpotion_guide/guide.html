@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>링포텐 상품 옵션 등록 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#f5f6fa; --card:#fff; --ink:#1a2233; --sub:#5b6577; --line:#e3e6ee; --accent:#2656f6; --accent-soft:#eaf0ff; --warn:#b45309; --warn-bg:#fff6e6; --warn-line:#f6d9a3; --ok:#0f7a4d; --red:#e5322d; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:"Noto Sans KR","Malgun Gothic",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; font-size:16px; word-break:keep-all; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:900px; margin:0 auto; padding:0 20px 80px; }
+.hero { background:linear-gradient(135deg,#1a2233 0%,#2a3f8f 100%); color:#fff; padding:56px 20px 48px; text-align:center; }
+.hero small { display:inline-block; background:rgba(255,255,255,.14); padding:4px 14px; border-radius:99px; font-size:13px; margin-bottom:16px; letter-spacing:.02em; }
+.hero h1 { font-size:clamp(24px,5vw,34px); font-weight:700; line-height:1.3; margin-bottom:12px; }
+.hero p { color:#d6defa; font-size:15px; max-width:580px; margin:0 auto; }
+.overview { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; margin:-28px 0 40px; box-shadow:0 8px 24px rgba(26,34,51,.08); position:relative; }
+.overview h2 { font-size:15px; color:var(--sub); font-weight:500; margin-bottom:14px; }
+.flow { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; list-style:none; }
+.flow a { display:block; text-decoration:none; color:var(--ink); background:var(--bg); border-radius:12px; padding:14px 12px; height:100%; transition:.15s; border:1px solid transparent; }
+.flow a:hover { background:var(--accent-soft); border-color:var(--accent); }
+.flow b { display:block; color:var(--accent); font-size:12px; margin-bottom:2px; }
+.flow span { font-size:14px; font-weight:500; line-height:1.4; display:block; }
+@media (max-width:700px){ .flow { grid-template-columns:1fr 1fr; } }
+.part { margin-top:56px; }
+.part-head { display:flex; align-items:center; gap:14px; margin-bottom:8px; }
+.part-no { flex:0 0 auto; background:var(--accent); color:#fff; font-weight:700; font-size:13px; padding:5px 12px; border-radius:8px; }
+.part-head h2 { font-size:clamp(20px,4vw,25px); font-weight:700; }
+.part-desc { color:var(--sub); font-size:15px; margin-bottom:22px; padding-left:2px; }
+.step { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; margin-bottom:18px; }
+.step h3 { font-size:17px; font-weight:700; margin-bottom:10px; line-height:1.5; }
+.step p, .step li { font-size:15.5px; color:#2c3548; }
+.step ul, .step ol { padding-left:20px; margin-top:6px; }
+.step li { margin-bottom:4px; }
+.red { color:var(--red); font-weight:700; }
+figure { margin:16px 0 4px; }
+figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:10px; display:block; }
+figure.pc img { max-width:416px; margin:0 auto; padding:10px; background:#fff; }
+figcaption { font-size:13px; color:var(--sub); margin-top:6px; text-align:center; }
+.note { background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:12px; padding:14px 16px; margin-top:14px; font-size:15px; color:#5c3a0b; }
+.note b { color:var(--warn); }
+.tip { background:var(--accent-soft); border:1px solid #c9d5fb; border-radius:12px; padding:14px 16px; margin-top:14px; font-size:15px; color:#23305c; }
+.tip b { color:var(--accent); }
+table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14.5px; }
+th, td { border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top; }
+th { background:var(--bg); font-weight:700; }
+code { background:#eef0f5; padding:1px 6px; border-radius:5px; font-size:14px; }
+.badge { display:inline-block; padding:0 9px; border-radius:99px; font-size:12px; font-weight:700; line-height:21px; white-space:nowrap; }
+.best { background:var(--accent); color:#fff; }
+.md { background:#e8eefe; color:var(--accent); }
+.ship { background:#fde8e8; color:#e5484d; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <small>모아스튜디오 · 링포텐 · 운영 가이드</small>
+  <h1>링포텐 상품 옵션 등록 가이드</h1>
+  <p>맛 · 세트 · 이벤트 3단계 옵션, 1박스당 금액, 라벨 설정 방법입니다.</p>
+</div>
+
+<div class="wrap">
+<nav class="overview">
+  <h2>목차</h2>
+  <ol class="flow">
+    <li><a href="#p1"><b>STEP 1</b><span>완성 화면</span></a></li>
+    <li><a href="#p2"><b>STEP 2</b><span>옵션 구성</span></a></li>
+    <li><a href="#p3"><b>STEP 3</b><span>품목과 금액</span></a></li>
+    <li><a href="#p4"><b>STEP 4</b><span>라벨 붙이기</span></a></li>
+    <li><a href="#p5"><b>STEP 5</b><span>이모지 넣기</span></a></li>
+    <li><a href="#p6"><b>STEP 6</b><span>저장 후 확인</span></a></li>
+  </ol>
+</nav>
+
+<section class="part" id="p1">
+<div class="part-head"><span class="part-no">1</span><h2>완성 화면</h2></div>
+<p class="part-desc">옵션값을 규칙대로 등록하면 PC 상품상세페이지가 아래 순서로 동작합니다.</p>
+<div class="step">
+<h3>맛 선택</h3>
+<p>맛을 고릅니다. 직접 붙인 라벨(<span class="badge md">인기</span> <span class="badge md">MD추천</span>)이 보입니다.</p>
+<figure class="pc"><img src="img/pc_step1_flavor.png" alt="PC 맛 선택 목록"><figcaption>맛 선택 목록</figcaption></figure>
+</div>
+<div class="step">
+<h3>세트 선택</h3>
+<p>1박스당 금액과 <span class="badge best">최대할인</span> <span class="badge ship">무료배송</span> 라벨이 자동으로 붙습니다.</p>
+<figure class="pc"><img src="img/pc_step2_set.png" alt="PC 세트 선택 목록"><figcaption>레몬맛을 고른 뒤 세트 선택 목록</figcaption></figure>
+</div>
+<div class="step">
+<h3>100원 이벤트</h3>
+<p>증정 상품을 고르면 선택한 상품이 아래에 담깁니다.</p>
+<figure class="pc"><img src="img/pc_step3_event.png" alt="PC 100원 이벤트 목록"><figcaption>100원 이벤트 목록</figcaption></figure>
+</div>
+<div class="step">
+<h3>선택 결과</h3>
+<p>수량과 총 구매 금액을 확인합니다.</p>
+<figure class="pc"><img src="img/pc_step4_selected.png" alt="PC 선택한 상품과 총 구매 금액"><figcaption>선택한 상품과 총 구매 금액</figcaption></figure>
+<div class="note"><b>참고</b><br>· 이 상자에는 <code>#인기</code>, <code>#MD추천</code> 같은 글자가 그대로 나옵니다.</div>
+</div>
+</section>
+
+<section class="part" id="p2">
+<div class="part-head"><span class="part-no">2</span><h2>옵션 구성</h2></div>
+<p class="part-desc">상품 수정 화면의 <b>옵션/재고</b> 탭에서 설정합니다.</p>
+<div class="step">
+<h3>기본 설정</h3>
+<ol>
+  <li>옵션사용: <b>사용함</b></li>
+  <li>옵션 구성방식: <b>조합 분리선택형</b></li>
+  <li>옵션스타일: 세 옵션 모두 <b>셀렉트박스</b></li>
+</ol>
+<table>
+  <tr><th>순서</th><th>옵션명</th><th>옵션값 예시</th></tr>
+  <tr><td>1</td><td>맛 선택</td><td>🍋 레몬맛, 🍑 복숭아맛, ☕ 에너지커피 디카페인, 🎁 선물세트</td></tr>
+  <tr><td>2</td><td>세트 선택</td><td>1박스, [10+1] 10박스 구매시 1박스 무료, 레몬 5박스+복숭아 5박스+보틀+쇼핑백</td></tr>
+  <tr><td>3</td><td>100원 이벤트</td><td>증정할 상품명</td></tr>
+</table>
+<figure><a href="img/admin_option.png"><img src="img/admin_option.png" alt="관리자 옵션/재고 설정 화면"></a><figcaption>옵션/재고 설정 화면 (누르면 크게 보입니다)</figcaption></figure>
+</div>
+<div class="step">
+<h3>옵션값 고치기</h3>
+<ol>
+  <li>옵션 오른쪽의 <b>옵션값 수정</b>을 누르고 값을 고칩니다.</li>
+  <li>아래 <b>품목 목록의 이름</b>도 바뀌었는지 확인합니다.</li>
+  <li><span class="red">상품수정</span>을 눌러 저장합니다.</li>
+</ol>
+<div class="note"><b>꼭 확인해 주세요</b><br>· 셀렉트박스가 아닌 스타일은 카페24 기본 모양으로 나옵니다.</div>
+</div>
+</section>
+
+<section class="part" id="p3">
+<div class="part-head"><span class="part-no">3</span><h2>품목과 금액</h2></div>
+<p class="part-desc">화면의 1박스당 금액은 품목별 결제금액으로 자동 계산됩니다.</p>
+<div class="step">
+<h3>품목과 추가금액</h3>
+<ul>
+  <li>실제로 판매하는 조합만 남기고 나머지는 삭제합니다. (예: 선물세트는 선물세트 구성 1개만)</li>
+  <li>각 품목의 <b>추가금액</b>(한국어 쇼핑몰 칸)을 입력합니다. 결제금액 = 판매가 + 추가금액</li>
+</ul>
+</div>
+<div class="step">
+<h3>1박스당 금액이 나오는 규칙</h3>
+<p>옵션명에 <code>세트</code> 또는 <code>제품구성</code>이 들어 있고, 옵션값에 <b>박스 수</b>가 있어야 표시됩니다.</p>
+<table>
+  <tr><th>옵션값</th><th>계산하는 박스 수</th></tr>
+  <tr><td><code>1박스</code></td><td>1</td></tr>
+  <tr><td><code>[10+1] 10박스 구매시 1박스 무료</code></td><td>11 (대괄호 안의 숫자를 더함)</td></tr>
+  <tr><td><code>레몬 5박스+복숭아 5박스+보틀+쇼핑백</code></td><td>10 (모든 박스 수를 더함)</td></tr>
+</table>
+<div class="note"><b>주의</b><br>· <code>[10+1]</code>의 대괄호를 빠뜨리지 마세요. 장바구니와 주문 내역에는 입력한 글자가 그대로 나옵니다.</div>
+</div>
+</section>
+
+<section class="part" id="p4">
+<div class="part-head"><span class="part-no">4</span><h2>라벨 붙이기</h2></div>
+<p class="part-desc">자동 라벨 2가지와 옵션값에 직접 적는 라벨이 있습니다.</p>
+<div class="step">
+<h3>자동 라벨 (입력할 것 없음)</h3>
+<table>
+  <tr><th>라벨</th><th>붙는 기준</th></tr>
+  <tr><td><span class="badge best">최대할인</span></td><td>열린 목록에서 1박스당 금액이 가장 낮은 옵션</td></tr>
+  <tr><td><span class="badge ship">무료배송</span></td><td>결제금액이 40,000원 이상인 구성</td></tr>
+</table>
+<div class="tip"><b>알아두기</b><br>무료배송 기준 금액이 바뀌면 화면 수정이 필요하니 담당자에게 알려 주세요.</div>
+</div>
+<div class="step">
+<h3>직접 붙이는 라벨</h3>
+<p>옵션값 <b>맨 뒤</b>에 <code>#라벨</code> 형태로 입력합니다.</p>
+<table>
+  <tr><th>옵션값에 입력</th><th>화면 표시</th></tr>
+  <tr><td><code>🍑 복숭아맛 #MD추천</code></td><td>🍑 복숭아맛 <span class="badge md">MD추천</span></td></tr>
+  <tr><td><code>[10+1] 10박스 구매시 1박스 무료 #MD추천 #인기</code></td><td>[10+1] 10박스… <span class="badge md">MD추천</span> <span class="badge md">인기</span></td></tr>
+</table>
+<ul>
+  <li>문구는 자유롭게 정할 수 있고, 여러 개는 <code>#</code>을 붙여 이어 씁니다.</li>
+  <li>라벨 문구에는 괄호를 넣지 않습니다.</li>
+  <li>세트 선택에 붙인 라벨은 <b>모든 맛에 똑같이</b> 표시됩니다.</li>
+  <li>라벨이 많으면 목록이 길어집니다. 한두 개를 권장합니다.</li>
+</ul>
+<div class="note"><b>주의</b><br>· <code>#MD추천</code> 같은 글자는 드롭다운에서만 라벨로 바뀝니다. 선택한 상품 상자, 장바구니, 주문 내역에는 글자 그대로 나옵니다.</div>
+</div>
+</section>
+
+<section class="part" id="p5">
+<div class="part-head"><span class="part-no">5</span><h2>이모지 넣기</h2></div>
+<p class="part-desc">맛 이름 앞의 그림은 옵션값에 직접 입력합니다.</p>
+<div class="step">
+<h3>입력 방법</h3>
+<ul>
+  <li>Windows는 <code>Windows 키 + .</code>, Mac은 <code>Control + Command + Space</code>를 누르면 입력창이 열립니다.</li>
+  <li>입력한 이모지는 장바구니와 주문 내역에도 표시됩니다.</li>
+</ul>
+</div>
+</section>
+
+<section class="part" id="p6">
+<div class="part-head"><span class="part-no">6</span><h2>저장 후 확인</h2></div>
+<p class="part-desc">판매 전에 아래를 확인해 주세요.</p>
+<div class="step">
+<h3>확인 항목</h3>
+<ul>
+  <li>맛 → 세트 → 이벤트를 차례로 골라 금액과 라벨을 확인합니다. (PC와 휴대폰 모두)</li>
+  <li>장바구니 담기와 바로구매가 되는지 확인합니다.</li>
+  <li>바로 바뀌지 않으면 잠시 뒤 브라우저 캐시를 지우고 새로고침합니다.</li>
+</ul>
+<div class="note"><b>주의</b><br>· 판매 중인 상품은 먼저 <b>복사한 상품</b>에서 시험하세요. 옵션을 바꾸면 품목코드가 새로 생길 수 있어 재고·배송 연동에 영향이 갈 수 있습니다.<br>· 옵션은 모든 스킨에 함께 적용됩니다.</div>
+</div>
+</section>
+</div>
+</body>
+</html>
